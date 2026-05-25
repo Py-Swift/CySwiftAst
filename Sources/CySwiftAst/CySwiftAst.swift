@@ -12,6 +12,7 @@ public enum CythonParseError: Error, Equatable {
     case emptyInput
 }
 
+/// Baseline parser entrypoint: validates input and preserves source verbatim for round-trip tests while grammar coverage is implemented incrementally.
 public func parseCython(_ source: String) throws -> CythonModule {
     if source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
         throw CythonParseError.emptyInput
