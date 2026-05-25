@@ -1,30 +1,28 @@
 import Foundation
+import PySwiftAST
 
-public struct CythonModule: Equatable, Sendable {
-    public let source: String
+/// Top-level Cython module: ordered list of statements.
+public struct CythonModule: Sendable {
+    public let statements: [CyStatement]
 
-    public init(source: String) {
-        self.source = source
+    public init(statements: [CyStatement]) {
+        self.statements = statements
     }
 }
 
-public enum CythonParseError: Error, Equatable {
-    case emptyInput
-}
-
-/// Baseline parser entrypoint: validates input and preserves source verbatim for round-trip tests while grammar coverage is implemented incrementally.
+/// Parse Cython source into a `CythonModule`. Plain-Python statements are
+/// delegated to `PySwiftAST`; Cython-only constructs use dedicated parsers.
 public func parseCython(_ source: String) throws -> CythonModule {
-    if source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-        throw CythonParseError.emptyInput
-    }
-
-    return CythonModule(source: source)
+    let stmts = try CyParser.parseModule(source)
+    return CythonModule(statements: stmts)
 }
 
+/// Generate Cython source from a `CythonModule`.
 public func generateCython(_ module: CythonModule) -> String {
-    module.source
+    return CyCodeGen.generate(module.statements)
 }
 
+/// Convenience: `parse -> generate`.
 public func roundTripCython(_ source: String) throws -> String {
-    generateCython(try parseCython(source))
+    return generateCython(try parseCython(source))
 }
