@@ -23,3 +23,10 @@ For every grammar feature added or changed:
 - Generated code must remain parseable by CySwiftAst.
 - Double round-trip should be stable for covered syntax (`parse -> generate -> parse -> generate`).
 - Round-trip tests should include Cython-specific constructs (`cdef`, `cpdef`, `cimport`, typed arguments, extension classes).
+
+## PySwiftAST Reuse
+
+- This package **depends on** `PySwiftAST` (and `PySwiftCodeGen`) via SPM. Do **not** reimplement Python tokenizer/parser/codegen logic here.
+- For any Cython block whose head is **not** a Cython-only keyword (`cdef`, `cpdef`, `ctypedef`, `cimport`, `from … cimport`, `DEF`, `IF`, `include`), delegate the whole block to `PySwiftAST.parsePython` and wrap the result as `CyStatement.python(...)`.
+- Only the Cython-only grammar rules are implemented in this repo. Each mini-parser should carry a comment naming the upstream Cython grammar rule it implements (e.g. `// Grammar: cfunc`).
+- Test sources for delegated Python expressions must use the **canonical form** emitted by `PySwiftCodeGen` (e.g. binary ops are wrapped in parens: `(a + b)`), otherwise round-trip won't be a fixed point.

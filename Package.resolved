@@ -1,0 +1,15 @@
+{
+  "originHash" : "bc80787b5e84aeb85d43703626a11195ebe3f45cefd57a00848e89081d15c55c",
+  "pins" : [
+    {
+      "identity" : "pyswiftast",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Py-Swift/PySwiftAST.git",
+      "state" : {
+        "branch" : "master",
+        "revision" : "c757b0d9e7975b59d3c670fea8a99b043e2cb4ba"
+      }
+    }
+  ],
+  "version" : 3
+}
