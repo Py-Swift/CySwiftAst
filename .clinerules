@@ -1,0 +1,25 @@
+# Cline Rules for CySwiftAst Development
+
+## Grammar-Driven Development
+
+When working on parser/tokenizer/codegen changes for CySwiftAst:
+
+1. Always consult the Cython grammar first:
+   - https://github.com/cython/cython/blob/master/Cython/Parser/Grammar
+2. Implement only grammar-aligned behavior.
+3. Reference the relevant grammar rule in code or PR notes for parser logic.
+4. Prefer `.pyx`, `.pxd`, and `.pxi`-valid syntax examples in tests.
+
+## Testing Requirements
+
+For every grammar feature added or changed:
+
+1. Add focused tests for that feature.
+2. Add/maintain round-trip tests (`parse -> generate -> parse`) for valid Cython syntax.
+3. Do not move forward with new parser work when tests fail, except when tests are clearly outdated and updated in the same change.
+
+## Round-Trip Expectations
+
+- Generated code must remain parseable by CySwiftAst.
+- Double round-trip should be stable for covered syntax (`parse -> generate -> parse -> generate`).
+- Round-trip tests should include Cython-specific constructs (`cdef`, `cpdef`, `cimport`, typed arguments, extension classes).
